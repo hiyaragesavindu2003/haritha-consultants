@@ -6,7 +6,6 @@ const navItems = [
   { label: 'Home', href: '/#home' },
   { label: 'Services', href: '/#services' },
   { label: 'About', href: '/#about' },
-  { label: 'Insights', href: '/#blog' },
   { label: 'Contact', href: '/#contact' },
 ];
 
