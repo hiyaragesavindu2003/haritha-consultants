@@ -7,11 +7,8 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  Compass,
   Gauge,
-  Globe2,
   HardHat,
-  Leaf,
   Mail,
   MapPin,
   Flame,
@@ -20,13 +17,12 @@ import {
   FileCheck,
   Droplets,
   Zap,
-  
-  
+
   Phone,
   ShieldCheck,
   Sparkles,
   SunMedium,
-  
+
 } from 'lucide-react';
 import './App.css';
 
@@ -137,24 +133,28 @@ const services = [
 
 const reasons = [
   {
-    icon: HardHat,
-    title: 'Engineering expertise',
-    description: 'Practical, design-led engineering support from concept through delivery.',
+    title: 'Design and compliance together',
+    description: 'One firm prepares the MEP design and the Part F, L and O calculations, so a change to one is checked against the other.',
+    start: 2,
+    end: 4,
   },
   {
-    icon: Compass,
-    title: 'Client-focused solutions',
-    description: 'Responsive collaboration and tailored strategies for each project brief.',
+    title: 'Coordinated before it is built',
+    description: 'We model plant, ductwork and pipework in 3D, and resolve clashes before drawings are issued.',
+    start: 3,
+    end: 4,
   },
   {
-    icon: Leaf,
-    title: 'Sustainability-conscious design',
-    description: 'Performance-led thinking that supports efficient, high-quality building outcomes.',
+    title: 'Energy demand comes first',
+    description: 'We look to reduce energy demand before sizing plant, which helps to limit running costs and carbon.',
+    start: 1,
+    end: 3,
   },
   {
-    icon: Globe2,
-    title: 'International experience',
-    description: 'A global outlook shaped by projects across multiple regions and sectors.',
+    title: 'UK standards, international experience',
+    description: 'We design to UK regulations and CIBSE guidance, with project experience in Europe and other markets.',
+    start: 1,
+    end: 5,
   },
 ];
 
@@ -167,7 +167,7 @@ const initialForm = {
 };
 
 function HomePage() {
-  
+
   const [formData, setFormData] = useState(initialForm);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
 
@@ -220,8 +220,6 @@ function HomePage() {
   };
 
   return (
-    
-      
 
       <main>
         <section className="hero section" id="home">
@@ -437,24 +435,29 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="section reasons" id="why-us">
-          <div className="container">
-            <div className="section-heading center-heading">
-              <span className="eyebrow dark">Why choose us</span>
-              <h2>Professional, practical, and sustainability-minded</h2>
-            </div>
-
-            <div className="reason-grid">
-              {reasons.map(({ icon: Icon, title, description }) => (
-                <article key={title} className="reason-card">
-                  <span className="reason-icon">
-                    <Icon size={22} />
-                  </span>
+        <section className="hw" id="why-us" aria-labelledby="why-title">
+          <div className="hw-wrap">
+            <p className="hw-lead">Why choose us</p>
+            <h2 id="why-title">MEP consultants who design, calculate and coordinate</h2>
+            <p className="hw-intro">Four reasons to appoint us, and the RIBA stages where each one matters most.</p>
+            <ul className="hw-list">
+              {reasons.map(({ title, description, start, end }) => (
+                <li key={title}>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                </article>
+                  <div className="hw-stage">
+                    <div className="hw-bar" aria-hidden="true">
+                      {[1, 2, 3, 4, 5].map(stage => (
+                        <span key={stage} className={stage >= start && stage <= end ? 'on' : undefined}>
+                          {stage}
+                        </span>
+                      ))}
+                    </div>
+                    <span>RIBA Stages {start} {end === start + 1 ? 'and' : 'to'} {end}</span>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -509,7 +512,7 @@ function HomePage() {
                     Sri Lanka
                   </p>
                 </div>
-                
+
               </div>
             </div>
 
@@ -597,8 +600,6 @@ function HomePage() {
         </section>
       </main>
 
-     
-    
   );
 }
 
